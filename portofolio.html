@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hari Krishna - Full Stack Developer & AI Study Companion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-bg: #0a0a0a;
+            --secondary-bg: #1a1a1a;
+            --accent-bg: #2a2a2a;
+            --primary-text: #ffffff;
+            --secondary-text: #b0b0b0;
+            --accent-color: #00d4ff;
+            --success-color: #00ff88;
+            --warning-color: #ffaa00;
+            --error-color: #ff4444;
+            --border-color: #333;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--primary-bg);
+            color: var(--primary-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(45deg, #0a0a0a, #1a1a2e, #16213e);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Header */
+        header {
+            padding: 2rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-color), var(--success-color));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--secondary-text);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* AI Study Companion Section */
+        .study-companion {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            backdrop-filter: blur(15px);
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .companion-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .companion-header h2 {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .companion-header p {
+            color: var(--secondary-text);
+            font-size: 1.1rem;
+        }
+
+        /* Tab Navigation */
+        .tab-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            color: var(--primary-text);
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tab-btn:hover {
+            background: var(--accent-bg);
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            background: var(--accent-color);
+            color: var(--primary-bg);
+            border-color: var(--accent-color);
+        }
+
+        .tab-btn:focus {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 2px;
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Upload Section */
+        .upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: 12px;
+            padding: 3rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .upload-area:hover {
+            border-color: var(--accent-color);
+            background: var(--glass-bg);
+        }
+
+        .upload-area.drag-over {
+            border-color: var(--success-color);
+            background: rgba(0, 255, 136, 0.1);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .upload-btn {
+            background: var(--accent-color);
+            color: var(--primary-bg);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 1rem 0;
+        }
+
+        .upload-btn:hover {
+            background: #00a8cc;
+            transform: scale(1.05);
+        }
+
+        .upload-btn:focus {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 2px;
+        }
+
+        /* File List */
+        .file-list {
+            margin-top: 2rem;
+        }
+
+        .file-item {
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            animation: slideInUp 0.3s ease;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .file-item:hover {
+            border-color: var(--accent-color);
+        }
+
+        .file-info {
+            flex: 1;
+        }
+
+        .file-name {
+            font-weight: 600;
+            color: var(--primary-text);
+        }
+
+        .file-size {
+            color: var(--secondary-text);
+            font-size: 0.9rem;
+        }
+
+        .file-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .action-btn {
+            background: var(--accent-bg);
+            border: 1px solid var(--border-color);
+            color: var(--primary-text);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            background: var(--accent-color);
+            color: var(--primary-bg);
+            transform: scale(1.05);
+        }
+
+        .action-btn.danger:hover {
+            background: var(--error-color);
+        }
+
+        /* Quiz Generation */
+        .quiz-config {
+            background: var(--secondary-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .config-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .config-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary-text);
+        }
+
+        .config-group select,
+        .config-group input {
+            width: 100%;
+            background: var(--accent-bg);
+            border: 1px solid var(--border-color);
+            color: var(--primary-text);
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .config-group select:focus,
+        .config-group input:focus {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 2px;
+            border-color: var(--accent-color);
+            transform: scale(1.02);
+        }
+
+        .generate-quiz-btn {
+            background: var(--success-color);
+            color: var(--primary-bg);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .generate-quiz-btn:hover {
+            background: #00cc77;
+            transform: translateY(-2px);
+        }
+
+        .generate-quiz-btn:disabled {
+            background: var(--accent-bg);
+            color: var(--secondary-text);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .generate-quiz-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .generate-quiz-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Quiz Display */
+        .quiz-container {
+            margin-top: 2rem;
+        }
+
+        .question-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .question-number {
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .option {
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option:hover {
+            border-color: var(--accent-color);
+            background: var(--accent-bg);
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            border-color: var(--accent-color);
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        .option.correct {
+            border-color: var(--success-color);
+            background: rgba(0, 255, 136, 0.1);
+        }
+
+        .option.incorrect {
+            border-color: var(--error-color);
+            background: rgba(255, 68, 68, 0.1);
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 2rem;
+            backdrop-filter: blur(15px);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .dashboard-card h3 {
+            color: var(--accent-color);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-text);
+            margin-bottom: 0.5rem;
+            animation: countUp 1s ease;
+        }
+
+        @keyframes countUp {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .stat-label {
+            color: var(--secondary-text);
+            font-size: 0.9rem;
+        }
+
+        .progress-bar {
+            background: var(--accent-bg);
+            border-radius: 10px;
+            height: 10px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, var(--accent-color), var(--success-color));
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1s ease;
+        }
+
+        /* Recommendations */
+        .recommendation-card {
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .recommendation-card:hover {
+            border-color: var(--accent-color);
+            transform: translateX(10px);
+        }
+
+        .recommendation-title {
+            font-weight: 600;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .recommendation-desc {
+            color: var(--secondary-text);
+            line-height: 1.6;
+        }
+
+        /* Loading States */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--accent-bg);
+            border-top: 3px solid var(--accent-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Activity Timeline */
+        .activity-item {
+            background: var(--accent-bg);
+            border-left: 3px solid var(--accent-color);
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .activity-action {
+            font-weight: 600;
+            color: var(--primary-text);
+        }
+
+        .activity-time {
+            color: var(--secondary-text);
+            font-size: 0.9rem;
+        }
+
+        .activity-score {
+            color: var(--success-color);
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary-bg);
+            border-top: 1px solid var(--border-color);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            color: var(--secondary-text);
+            margin-bottom: 0.5rem;
+        }
+
+        footer a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: var(--success-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            header {
+                padding: 1rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .tab-nav {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .tab-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .file-item {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .file-actions {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Accessibility */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Focus indicators */
+        *:focus {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 2px;
+        }
+
+        /* High contrast mode support */
+        @media (prefers-contrast: high) {
+            :root {
+                --primary-bg: #000000;
+                --secondary-bg: #111111;
+                --accent-bg: #222222;
+                --primary-text: #ffffff;
+                --secondary-text: #cccccc;
+                --border-color: #555555;
+            }
+        }
+
+        /* Notification System */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            padding: 1rem;
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            max-width: 300px;
+            animation: slideInRight 0.3s ease;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .notification.success {
+            border-color: var(--success-color);
+        }
+
+        .notification.error {
+            border-color: var(--error-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    
+
+
+    <main class="container" role="main">
+        <section class="study-companion" aria-labelledby="companion-title">
+            <div class="companion-header">
+                <h2 id="companion-title">AI Study Companion</h2>
+                <p>Your intelligent learning platform with personalized study experience</p>
+            </div>
+
+            <nav class="tab-nav" role="tablist" aria-label="Study companion features">
+                <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="upload-panel" id="upload-tab">
+                    📁 Upload Content
+                </button>
+                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="quiz-panel" id="quiz-tab">
+                    🧠 Generate Quiz
+                </button>
+                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="dashboard-panel" id="dashboard-tab">
+                    📊 Dashboard
+                </button>
+                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="recommendations-panel" id="recommendations-tab">
+                    💡 Recommendations
+                </button>
+            </nav>
+
+            <!-- Upload Panel -->
+            <div id="upload-panel" class="tab-content active" role="tabpanel" aria-labelledby="upload-tab">
+                <div class="upload-area" tabindex="0" role="button" aria-label="Click to upload files">
+                    <div class="upload-icon">📄</div>
+                    <h3>Upload Study Materials</h3>
+                    <p>Drag and drop PDF or text files, or click to browse</p>
+                    <button class="upload-btn" type="button" onclick="document.getElementById('fileInput').click()">Choose Files</button>
+                    <input type="file" id="fileInput" class="file-input" multiple accept=".pdf,.txt,.doc,.docx" 
+                           aria-label="File upload input">
+                </div>
+
+                <div id="fileList" class="file-list" role="list" aria-label="Uploaded files">
+                    <!-- Files will be displayed here -->
+                </div>
+            </div>
+
+            <!-- Quiz Panel -->
+            <div id="quiz-panel" class="tab-content" role="tabpanel" aria-labelledby="quiz-tab">
+                <div class="quiz-config">
+                    <h3>Quiz Configuration</h3>
+                    <div class="config-group">
+                        <label for="quizType">Quiz Type:</label>
+                        <select id="quizType" aria-describedby="quiz-type-help">
+                            <option value="multiple-choice">Multiple Choice</option>
+                            <option value="true-false">True/False</option>
+                            <option value="short-answer">Short Answer</option>
+                            <option value="mixed">Mixed Format</option>
+                        </select>
+                        <div id="quiz-type-help" class="sr-only">Select the type of questions for your quiz</div>
+                    </div>
+                    
+                    <div class="config-group">
+                        <label for="questionCount">Number of Questions:</label>
+                        <input type="number" id="questionCount" min="5" max="50" value="10" 
+                               aria-describedby="question-count-help">
+                        <div id="question-count-help" class="sr-only">Choose between 5 and 50 questions</div>
+                    </div>
+                    
+                    <div class="config-group">
+                        <label for="difficulty">Difficulty Level:</label>
+                        <select id="difficulty">
+                            <option value="beginner">Beginner</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="advanced">Advanced</option>
+                        </select>
+                    </div>
+
+                    <button class="generate-quiz-btn" onclick="generateQuiz()" 
+                            aria-describedby="generate-quiz-help">
+                        Generate Quiz
+                    </button>
+                    <div id="generate-quiz-help" class="sr-only">Generate a quiz based on your uploaded content and selected settings</div>
+                </div>
+
+                <div id="quizContainer" class="quiz-container" role="region" aria-label="Quiz questions">
+                    <!-- Quiz will be displayed here -->
+                </div>
+            </div>
+
+            <!-- Dashboard Panel -->
+            <div id="dashboard-panel" class="tab-content" role="tabpanel" aria-labelledby="dashboard-tab">
+                <div class="dashboard">
+                    <div class="dashboard-card">
+                        <h3>Study Sessions</h3>
+                        <div class="stat-value" id="studySessions">24</div>
+                        <div class="stat-label">Total sessions completed</div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3>Quiz Score Average</h3>
+                        <div class="stat-value" id="avgScore">85%</div>
+                        <div class="stat-label">Overall performance</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3>Documents Processed</h3>
+                        <div class="stat-value" id="docCount">12</div>
+                        <div class="stat-label">Files uploaded and analyzed</div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3>Learning Streak</h3>
+                        <div class="stat-value" id="streak">7</div>
+                        <div class="stat-label">Days in a row</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Recent Activity</h3>
+                    <div id="recentActivity">
+                        <!-- Activity timeline will be displayed here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommendations Panel -->
+            <div id="recommendations-panel" class="tab-content" role="tabpanel" aria-labelledby="recommendations-tab">
+                <div id="recommendationsList">
+                    <!-- Recommendations will be displayed here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer role="contentinfo">
+        <p>&copy; 2025 Hari Krishna. All rights reserved.</p>
+        <p><a href="#privacy" aria-label="Privacy policy">Privacy Policy</a></p>
+    </footer>
+
+    <script>
+        // App State Management
+        class StudyCompanion {
+            constructor() {
+                this.files = [];
+                this.quizzes = [];
+                this.currentQuiz = null;
+                this.userProgress = {
+                    studySessions: 24,
+                    avgScore: 85,
+                    docCount: 12,
+                    streak: 7,
+                    recentActivities: [
+                        { action: "Completed Quiz: JavaScript Basics", time: "2 hours ago", score: 92 },
+                        { action: "Uploaded: Web Development Guide.pdf", time: "1 day ago" },
+                        { action: "Generated Quiz: HTML & CSS", time: "2 days ago", score: 88 },
+                        { action: "Study Session: React Components", time: "3 days ago" }
+                    ]
+                };
+                this.recommendations = [
+                    {
+                        title: "Focus on JavaScript Fundamentals",
+                        description: "Based on your recent quiz results, spending more time on JavaScript basics could improve your overall understanding of web development concepts."
+                    },
+                    {
+                        title: "Practice More CSS Layouts",
+                        description: "Your CSS quiz scores suggest reviewing flexbox and grid layouts. Try building some practice projects to reinforce these concepts."
+                    },
+                    {
+                        title: "Explore Backend Development",
+                        description: "Given your full-stack developer goals, consider uploading materials about Node.js, databases, and API development."
+                    }
+                ];
+                this.init();
+            }
+
+            init() {
+                this.setupEventListeners();
+                this.loadDashboard();
+                this.loadRecommendations();
+                this.setupTabNavigation();
+                this.setupFileUpload();
+            }
+
+            setupEventListeners() {
+                // File input change
+                document.getElementById('fileInput').addEventListener('change', (e) => {
+                    this.handleFileUpload(e.target.files);
+                });
+
+                // Upload area click
+                document.querySelector('.upload-area').addEventListener('click', () => {
+                    document.getElementById('fileInput').click();
+                });
+
+                // Drag and drop
+                const uploadArea = document.querySelector('.upload-area');
+                uploadArea.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    uploadArea.classList.add('drag-over');
+                });
+
+                uploadArea.addEventListener('dragleave', () => {
+                    uploadArea.classList.remove('drag-over');
+                });
+
+                uploadArea.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    uploadArea.classList.remove('drag-over');
+                    this.handleFileUpload(e.dataTransfer.files);
+                });
+
+                // Keyboard navigation for upload area
+                uploadArea.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        document.getElementById('fileInput').click();
+                    }
+                });
+            }
+
+            setupTabNavigation() {
+                const tabButtons = document.querySelectorAll('.tab-btn');
+                const tabContents = document.querySelectorAll('.tab-content');
+
+                tabButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const targetPanel = button.getAttribute('aria-controls');
+                        
+                        // Update tab states
+                        tabButtons.forEach(btn => {
+                            btn.classList.remove('active');
+                            btn.setAttribute('aria-selected', 'false');
+                        });
+                        
+                        button.classList.add('active');
+                        button.setAttribute('aria-selected', 'true');
+                        
+                        // Update panel states
+                        tabContents.forEach(content => {
+                            content.classList.remove('active');
+                        });
+                        
+                        document.getElementById(targetPanel).classList.add('active');
+                    });
+
+                    // Keyboard navigation
+                    button.addEventListener('keydown', (e) => {
+                        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                            e.preventDefault();
+                            const currentIndex = Array.from(tabButtons).indexOf(button);
+                            const nextIndex = e.key === 'ArrowRight' 
+                                ? (currentIndex + 1) % tabButtons.length
+                                : (currentIndex - 1 + tabButtons.length) % tabButtons.length;
+                            tabButtons[nextIndex].click();
+                            tabButtons[nextIndex].focus();
+                        }
+                    });
+                });
+            }
+
+            setupFileUpload() {
+                // Demo files for showcase
+                const demoFiles = [
+                    { name: "JavaScript Fundamentals.pdf", size: "2.4 MB", type: "application/pdf", id: 1 },
+                    { name: "React Components Guide.txt", size: "1.2 MB", type: "text/plain", id: 2 },
+                    { name: "CSS Flexbox Tutorial.pdf", size: "850 KB", type: "application/pdf", id: 3 }
+                ];
+                
+                this.files = demoFiles;
+                this.displayFiles();
+            }
+
+            handleFileUpload(files) {
+                Array.from(files).forEach(file => {
+                    if (this.validateFile(file)) {
+                        const fileObj = {
+                            name: file.name,
+                            size: this.formatFileSize(file.size),
+                            type: file.type,
+                            id: Date.now() + Math.random(),
+                            file: file
+                        };
+                        
+                        this.files.push(fileObj);
+                        this.userProgress.docCount++;
+                        
+                        this.showNotification(`${file.name} uploaded successfully!`, 'success');
+                    }
+                });
+                
+                this.displayFiles();
+                this.updateDashboard();
+            }
+
+            validateFile(file) {
+                const allowedTypes = ['application/pdf', 'text/plain', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+                const maxSize = 10 * 1024 * 1024; // 10MB
+                
+                if (!allowedTypes.includes(file.type)) {
+                    this.showNotification('Please upload PDF, TXT, DOC, or DOCX files only.', 'error');
+                    return false;
+                }
+                
+                if (file.size > maxSize) {
+                    this.showNotification('File size must be less than 10MB.', 'error');
+                    return false;
+                }
+                
+                return true;
+            }
+
+            formatFileSize(bytes) {
+                if (bytes === 0) return '0 Bytes';
+                const k = 1024;
+                const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+                return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+            }
+
+            displayFiles() {
+                const fileList = document.getElementById('fileList');
+                
+                if (this.files.length === 0) {
+                    fileList.innerHTML = '<p style="text-align: center; color: var(--secondary-text);">No files uploaded yet.</p>';
+                    return;
+                }
+
+                fileList.innerHTML = this.files.map(file => `
+                    <div class="file-item" role="listitem">
+                        <div class="file-info">
+                            <div class="file-name">${file.name}</div>
+                            <div class="file-size">${file.size}</div>
+                        </div>
+                        <div class="file-actions">
+                            <button class="action-btn" onclick="app.analyzeFile(${file.id})" aria-label="Analyze ${file.name}">
+                                Analyze
+                            </button>
+                            <button class="action-btn danger" onclick="app.removeFile(${file.id})" aria-label="Remove ${file.name}">
+                                Remove
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            removeFile(id) {
+                this.files = this.files.filter(file => file.id !== id);
+                this.userProgress.docCount = Math.max(0, this.userProgress.docCount - 1);
+                this.displayFiles();
+                this.updateDashboard();
+                this.showNotification('File removed successfully!', 'success');
+            }
+
+            analyzeFile(id) {
+                const file = this.files.find(f => f.id === id);
+                if (file) {
+                    this.showNotification(`Analyzing ${file.name}...`, 'success');
+                    // Simulate analysis
+                    setTimeout(() => {
+                        this.showNotification(`${file.name} analyzed successfully!`, 'success');
+                    }, 2000);
+                }
+            }
+
+            loadDashboard() {
+                // Update progress stats with animation
+                setTimeout(() => {
+                    document.getElementById('studySessions').textContent = this.userProgress.studySessions;
+                    document.getElementById('avgScore').textContent = `${this.userProgress.avgScore}%`;
+                    document.getElementById('docCount').textContent = this.userProgress.docCount;
+                    document.getElementById('streak').textContent = this.userProgress.streak;
+                }, 500);
+
+                // Load recent activity
+                const activityContainer = document.getElementById('recentActivity');
+                activityContainer.innerHTML = this.userProgress.recentActivities.map(activity => `
+                    <div class="activity-item">
+                        <div class="activity-action">${activity.action}</div>
+                        <div class="activity-time">${activity.time}</div>
+                        ${activity.score ? `<div class="activity-score">Score: ${activity.score}%</div>` : ''}
+                    </div>
+                `).join('');
+            }
+
+            updateDashboard() {
+                document.getElementById('docCount').textContent = this.userProgress.docCount;
+            }
+
+            loadRecommendations() {
+                const recommendationsContainer = document.getElementById('recommendationsList');
+                recommendationsContainer.innerHTML = this.recommendations.map(rec => `
+                    <div class="recommendation-card">
+                        <div class="recommendation-title">${rec.title}</div>
+                        <div class="recommendation-desc">${rec.description}</div>
+                    </div>
+                `).join('');
+            }
+
+            showNotification(message, type = 'success') {
+                const notification = document.createElement('div');
+                notification.className = `notification ${type}`;
+                notification.textContent = message;
+                document.body.appendChild(notification);
+
+                setTimeout(() => {
+                    notification.remove();
+                }, 3000);
+            }
+        }
+
+        // Quiz Generation Functions
+        function generateQuiz() {
+            const quizType = document.getElementById('quizType').value;
+            const questionCount = parseInt(document.getElementById('questionCount').value);
+            const difficulty = document.getElementById('difficulty').value;
+            
+            if (app.files.length === 0) {
+                app.showNotification('Please upload study materials first!', 'error');
+                return;
+            }
+
+            const quizContainer = document.getElementById('quizContainer');
+            quizContainer.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+
+            // Simulate quiz generation
+            setTimeout(() => {
+                const quiz = generateSampleQuiz(quizType, questionCount, difficulty);
+                displayQuiz(quiz);
+                app.showNotification('Quiz generated successfully!', 'success');
+            }, 2000);
+        }
+
+        function generateSampleQuiz(type, count, difficulty) {
+            const sampleQuestions = {
+                'multiple-choice': [
+                    {
+                        question: "Which of the following is NOT a JavaScript data type?",
+                        options: ["String", "Boolean", "Float", "Undefined"],
+                        correct: 2,
+                        explanation: "JavaScript doesn't have a 'Float' data type. It uses 'Number' for both integers and floating-point numbers."
+                    },
+                    {
+                        question: "What does CSS stand for?",
+                        options: ["Computer Style Sheets", "Cascading Style Sheets", "Creative Style Sheets", "Colorful Style Sheets"],
+                        correct: 1,
+                        explanation: "CSS stands for Cascading Style Sheets, used for styling web pages."
+                    },
+                    {
+                        question: "Which HTML tag is used for the largest heading?",
+                        options: ["<h6>", "<h1>", "<heading>", "<header>"],
+                        correct: 1,
+                        explanation: "<h1> represents the largest/most important heading in HTML."
+                    },
+                    {
+                        question: "What is the correct way to declare a JavaScript variable?",
+                        options: ["variable myVar;", "var myVar;", "declare myVar;", "v myVar;"],
+                        correct: 1,
+                        explanation: "In JavaScript, variables are declared using 'var', 'let', or 'const' keywords."
+                    },
+                    {
+                        question: "Which CSS property is used to change the text color?",
+                        options: ["text-color", "font-color", "color", "foreground"],
+                        correct: 2,
+                        explanation: "The 'color' property in CSS is used to change the text color."
+                    }
+                ],
+                'true-false': [
+                    {
+                        question: "JavaScript is a compiled programming language.",
+                        options: ["True", "False"],
+                        correct: 1,
+                        explanation: "JavaScript is an interpreted language, not compiled."
+                    },
+                    {
+                        question: "HTML stands for HyperText Markup Language.",
+                        options: ["True", "False"],
+                        correct: 0,
+                        explanation: "HTML indeed stands for HyperText Markup Language."
+                    },
+                    {
+                        question: "CSS can only be used for web styling.",
+                        options: ["True", "False"],
+                        correct: 1,
+                        explanation: "CSS can be used for various styling purposes beyond just web pages."
+                    }
+                ]
+            };
+
+            const questions = sampleQuestions[type] || sampleQuestions['multiple-choice'];
+            const selectedQuestions = questions.slice(0, Math.min(count, questions.length));
+
+            return {
+                type,
+                difficulty,
+                questions: selectedQuestions,
+                totalQuestions: selectedQuestions.length
+            };
+        }
+
+        function displayQuiz(quiz) {
+            const quizContainer = document.getElementById('quizContainer');
+            app.currentQuiz = quiz;
+            
+            const quizHTML = `
+                <div class="quiz-header">
+                    <h3>Generated Quiz - ${quiz.type.replace('-', ' ').toUpperCase()}</h3>
+                    <p>Difficulty: ${quiz.difficulty} | Questions: ${quiz.totalQuestions}</p>
+                </div>
+                ${quiz.questions.map((q, index) => `
+                    <div class="question-card">
+                        <div class="question-number">Question ${index + 1} of ${quiz.totalQuestions}</div>
+                        <div class="question-text">${q.question}</div>
+                        <div class="options">
+                            ${q.options.map((option, optIndex) => `
+                                <div class="option" onclick="selectOption(${index}, ${optIndex})" 
+                                     tabindex="0" role="button" aria-label="Option ${optIndex + 1}: ${option}">
+                                    ${option}
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div id="explanation-${index}" class="explanation" style="display: none;">
+                            <strong>Explanation:</strong> ${q.explanation}
+                        </div>
+                    </div>
+                `).join('')}
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="generate-quiz-btn" onclick="submitQuiz()" style="width: auto; padding: 1rem 3rem;">
+                        Submit Quiz
+                    </button>
+                </div>
+            `;
+
+            quizContainer.innerHTML = quizHTML;
+        }
+
+        function selectOption(questionIndex, optionIndex) {
+            const questionCard = document.querySelectorAll('.question-card')[questionIndex];
+            const options = questionCard.querySelectorAll('.option');
+            
+            options.forEach(opt => opt.classList.remove('selected'));
+            options[optionIndex].classList.add('selected');
+            
+            if (!app.currentQuiz.userAnswers) {
+                app.currentQuiz.userAnswers = {};
+            }
+            app.currentQuiz.userAnswers[questionIndex] = optionIndex;
+        }
+
+        function submitQuiz() {
+            if (!app.currentQuiz || !app.currentQuiz.userAnswers) {
+                app.showNotification('Please answer at least one question!', 'error');
+                return;
+            }
+
+            let correct = 0;
+            const total = app.currentQuiz.questions.length;
+
+            app.currentQuiz.questions.forEach((question, index) => {
+                const userAnswer = app.currentQuiz.userAnswers[index];
+                const questionCard = document.querySelectorAll('.question-card')[index];
+                const options = questionCard.querySelectorAll('.option');
+                const explanation = document.getElementById(`explanation-${index}`);
+
+                if (userAnswer !== undefined) {
+                    if (userAnswer === question.correct) {
+                        correct++;
+                        options[userAnswer].classList.add('correct');
+                    } else {
+                        options[userAnswer].classList.add('incorrect');
+                        options[question.correct].classList.add('correct');
+                    }
+                    
+                    explanation.style.display = 'block';
+                } else {
+                    options[question.correct].classList.add('correct');
+                    explanation.style.display = 'block';
+                }
+            });
+
+            const score = Math.round((correct / total) * 100);
+            app.userProgress.avgScore = Math.round((app.userProgress.avgScore + score) / 2);
+            app.userProgress.studySessions++;
+
+            app.showNotification(`Quiz completed! Score: ${score}% (${correct}/${total})`, 'success');
+            app.updateDashboard();
+
+            // Add to recent activities
+            app.userProgress.recentActivities.unshift({
+                action: `Completed Quiz: ${app.currentQuiz.type.replace('-', ' ')}`,
+                time: "Just now",
+                score: score
+            });
+            app.loadDashboard();
+        }
+
+        // Initialize the app
+        const app = new StudyCompanion();
